@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Empire: Rise of Kings — Royal Console</title>
+<style>
+:root{--bg:#101820;--panel:#17232d;--panel2:#20313d;--gold:#d8b46a;--text:#f2eee5;--muted:#aab7bf;--green:#78c69a;--red:#e27b70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:14px 18px;background:#0b1218;border-bottom:1px solid #354550;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;color:var(--gold)}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+button,input{font:inherit}button{border:1px solid #806c45;background:#3a3020;color:#ffe7b0;border-radius:9px;padding:9px 12px;cursor:pointer}button:hover{filter:brightness(1.15)}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:12px;padding:12px;max-width:1400px;margin:auto}
+.panel{background:var(--panel);border:1px solid #30414c;border-radius:13px;overflow:hidden}.panel h2{font-size:14px;margin:0;padding:12px 14px;background:#1d2b35;border-bottom:1px solid #30414c}
+#scene{height:410px;position:relative;background:radial-gradient(ellipse at 50% 30%,#38505a,#16242c 65%,#0d151b)}#scene canvas{display:block;width:100%;height:100%}.scene-note{position:absolute;bottom:10px;right:10px;background:#0b1218cc;padding:7px 10px;border-radius:8px;color:#d9e2e5;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}.stat{background:var(--panel2);padding:10px;border-radius:9px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;color:var(--gold);font-size:17px;margin-top:5px}
+.side{display:flex;flex-direction:column;gap:12px}.console{padding:12px}.hint{font-size:11px;color:var(--muted);line-height:1.8}.examples{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.examples button{font-size:10px;padding:6px 8px;background:#263743;border-color:#435661;color:#dce7e9}
+form{display:flex;gap:7px}input{min-width:0;flex:1;background:#0d171e;border:1px solid #52636c;color:white;border-radius:9px;padding:11px;direction:rtl}
+#log{height:215px;overflow:auto;background:#0c151c;border-radius:9px;margin-top:10px;padding:9px;font-size:12px;line-height:1.8}
+.entry{border-bottom:1px solid #26343c;padding:6px 0}.entry:last-child{border:0}.ok{color:var(--green)}.warn{color:var(--gold)}.err{color:var(--red)}
+.data{padding:12px;font-size:12px;line-height:2}.data strong{color:var(--gold)}.pill{display:inline-block;background:#293b45;border-radius:20px;padding:2px 8px;margin:2px}
+footer{padding:10px 15px;color:#93a1a8;font-size:10px;text-align:center}
+@media(max-width:800px){main{grid-template-columns:1fr}#scene{height:300px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div><h1>👑 Empire: Rise of Kings</h1><div class="sub">نمونه قابل‌بازی آزمایشی — کنسول فرمان‌های سلطنتی</div></div><div><button id="save">ذخیره بازی</button> <button id="reset">شروع مجدد</button></div></header>
+<main>
+<section class="panel"><h2>نقشه سه‌بعدی قلمرو</h2><div id="scene"><div class="scene-note">برای چرخاندن نقشه لمس یا درگ کنید</div></div>
+<div class="stats">
+<div class="stat"><small>خزانه سلطنتی</small><b id="gold">500,000</b></div>
+<div class="stat"><small>جمعیت</small><b id="population">18,400</b></div>
+<div class="stat"><small>ارتش</small><b id="army">1,200</b></div>
+<div class="stat"><small>شهرها</small><b id="cities">3</b></div>
+</div><div class="data" id="details"></div></section>
+<aside class="side">
+<section class="panel"><h2>کنسول آزاد سلطنتی</h2><div class="console">
+<div class="hint">دستور را به فارسی بنویس. کنسول تلاش می‌کند منظور را تشخیص دهد و تغییر را مستقیماً در وضعیت نمایشی بازی اعمال کند. این نسخه یک نمونه اولیه با مجموعه‌ای از دستورهای قابل‌شناسایی است.</div>
+<div class="examples">
+<button data-cmd="خزانه را به ۱۰ میلیون طلا برسان">۱۰ میلیون طلا</button>
+<button data-cmd="۱۰۰۰ سرباز به ارتش اضافه کن">افزودن ۱۰۰۰ سرباز</button>
+<button data-cmd="یک شهر جدید بساز">ساخت شهر</button>
+<button data-cmd="وفاداری فرمانداران را ۱۰۰ کن">وفاداری ۱۰۰٪</button>
+<button data-cmd="تمام فناوری‌ها را باز کن">بازکردن فناوری‌ها</button>
+<button data-cmd="یک کشور جدید به نام آریانا ایجاد کن">کشور جدید</button>
+</div>
+<form id="commandForm"><input id="command" autocomplete="off" placeholder="مثلاً: یک قلعه در شمال بساز..." aria-label="فرمان سلطنتی"><button type="submit">اجرا</button></form>
+<div id="log" aria-live="polite"><div class="entry ok">کنسول آماده است. یک فرمان وارد کنید.</div></div>
+</div></section>
+<section class="panel"><h2>وضعیت قلمرو</h2><div class="data" id="world"></div></section>
+</aside>
+</main>
+<footer>نسخه آزمایشی آفلاینِ رابط و منطق فرمان‌ها؛ برای گرافیک سه‌بعدی پیشرفته و هوش مصنوعی کامل به توسعه بعدی نیاز دارد.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const initial=()=>({gold:500000,population:18400,army:1200,cities:["پایتخت","مهرگان","آذرشهر"],buildings:["قلعه سلطنتی","بازار","آب‌انبار"],governorLoyalty:78,tech:["کشاورزی پایه","فلزکاری"],countries:["ایران","روم","بیزانس","مصر"],wars:0,rebellion:false,forts:1});
+let state=load()||initial();
+function load(){try{return JSON.parse(localStorage.getItem("empire-demo-save"))}catch(e){return null}}
+function persist(){localStorage.setItem("empire-demo-save",JSON.stringify(state));log("وضعیت بازی ذخیره شد.","ok")}
+const faNum=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+function amountFrom(s){let t=faNum(s).replace(/[,،]/g,"");let m=t.match(/(\d+(?:\.\d+)?)\s*(میلیون|هزار)?/);if(!m)return null;let n=Number(m[1]);if(m[2]==="میلیون")n*=1e6;if(m[2]==="هزار")n*=1e3;return Math.round(n)}
+function log(msg,kind="ok"){let el=document.createElement("div");el.className="entry "+kind;el.textContent=(kind==="ok"?"✓ ":kind==="warn"?"◆ ":"! ")+msg;document.querySelector("#log").prepend(el)}
+function render(){for(let [id,v] of Object.entries({gold:state.gold.toLocaleString("fa-IR"),population:state.population.toLocaleString("fa-IR"),army:state.army.toLocaleString("fa-IR"),cities:state.cities.length.toLocaleString("fa-IR")}))document.getElementById(id).textContent=v;
+document.getElementById("details").innerHTML=`<strong>ساختمان‌ها:</strong> ${state.buildings.map(x=>`<span class="pill">${x}</span>`).join("")}<br><strong>فناوری‌ها:</strong> ${state.tech.map(x=>`<span class="pill">${x}</span>`).join("")}`;
+document.getElementById("world").innerHTML=`<strong>کشورها:</strong> ${state.countries.map(x=>`<span class="pill">${x}</span>`).join("")}<br><strong>وفاداری فرمانداران:</strong> ${state.governorLoyalty}٪<br><strong>شورش داخلی:</strong> ${state.rebellion?"فعال":"ندارد"}<br><strong>قلعه‌ها:</strong> ${state.forts}`;
+drawScene()}
+function runCommand(raw){let c=raw.trim();if(!c)return;log("فرمان: "+c,"warn");let n=amountFrom(c),low=c.toLowerCase();let done=false;
+if(/خزانه|طلا|سکه/.test(c)){if(n!==null){state.gold=n;log("خزانه به "+n.toLocaleString("fa-IR")+" طلا تغییر کرد.");done=true}else if(/افز|اضاف/.test(c)){state.gold+=100000;log("۱۰۰٬۰۰۰ طلا به خزانه افزوده شد.");done=true}}
+if(!done&&/سرباز|ارتش|نیرو/.test(c)){if(/اضاف|ایجاد|بگیر|استخدام/.test(c)){let q=n??1000;state.army+=q;log(q.toLocaleString("fa-IR")+" سرباز به ارتش اضافه شد.");done=true}else if(n!==null){state.army=n;log("اندازه ارتش تغییر کرد.");done=true}}
+if(!done&&/جمعیت/.test(c)){if(n!==null){state.population=n;log("جمعیت به "+n.toLocaleString("fa-IR")+" تغییر کرد.");done=true}else if(/دو برابر/.test(c)){state.population*=2;log("جمعیت دو برابر شد.");done=true}}
+if(!done&&/شهر/.test(c)&&/بساز|ایجاد|اضاف/.test(c)){let name=c.match(/به نام\s+(.+?)(?:\s+بساز|\s+ایجاد|$)/)?.[1]||`شهر ${state.cities.length+1}`;state.cities.push(name);log("شهر «"+name+"» به قلمرو اضافه شد.");done=true}
+if(!done&&/وفادار/.test(c)){state.governorLoyalty=n??100;state.governorLoyalty=Math.max(0,Math.min(100,state.governorLoyalty));log("وفاداری فرمانداران به "+state.governorLoyalty+"٪ تغییر کرد.");done=true}
+if(!done&&/فناور|تحقیق|تکنولوژ/.test(c)){state.tech=["کشاورزی پیشرفته","فلزکاری","مهندسی محاصره","پزشکی","معماری","دریانوردی","دیپلماسی پیشرفته"];log("فناوری‌های اصلی باز شدند.");done=true}
+if(!done&&/کشور/.test(c)&&/بساز|ایجاد|اضاف/.test(c)){let name=c.match(/(?:نام|به اسم)\s+(.+?)(?:\s+ایجاد|\s+بساز|$)/)?.[1]||"کشور تازه";state.countries.push(name);log("کشور مستقل «"+name+"» به جهان اضافه شد.");done=true}
+if(!done&&/قلعه/.test(c)&&/بساز|ایجاد|اضاف/.test(c)){state.forts++;state.buildings.push("قلعه جدید");log("یک قلعه جدید ساخته شد.");done=true}
+if(!done&&/ساختمان|بازار|بیمارستان|مزرعه|کارگاه|بندر/.test(c)&&/بساز|ایجاد|اضاف/.test(c)){let name=c.match(/(?:یک|ساختن)\s*(.+?)(?:\s+در|\s+بساز|\s+ایجاد|$)/)?.[1]||"ساختمان جدید";state.buildings.push(name);log("ساختمان «"+name+"» اضافه شد.");done=true}
+if(!done&&/شورش/.test(c)){state.rebellion=/شروع|ایجاد|فعال/.test(c);log(state.rebellion?"شورش داخلی فعال شد.":"وضعیت شورش تغییر کرد.");done=true}
+if(!done&&/صلح/.test(c)){state.wars=0;state.rebellion=false;log("وضعیت جنگ و شورش به حالت صلح تغییر کرد.");done=true}
+if(!done&&/جنگ/.test(c)){state.wars++;log("یک وضعیت جنگی به شبیه‌سازی افزوده شد.");done=true}
+if(!done&&/همه|تمام/.test(c)&&/منبع/.test(c)){state.gold=999999999;state.army=999999;log("منابع و نیروی نظامی به مقدار بسیار زیاد تنظیم شدند.");done=true}
+if(!done){log("این فرمان هنوز در نسخه آزمایشی پشتیبانی نمی‌شود. فعلاً می‌توانی خزانه، ارتش، جمعیت، شهر، کشور، ساختمان، فناوری، وفاداری، شورش و صلح را تغییر دهی.","err")}
+render()}
+document.getElementById("commandForm").addEventListener("submit",e=>{e.preventDefault();let inp=document.getElementById("command");runCommand(inp.value);inp.value=""});
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>runCommand(b.dataset.cmd));
+document.getElementById("save").onclick=persist;
+document.getElementById("reset").onclick=()=>{if(confirm("بازی آزمایشی از ابتدا شروع شود؟")){state=initial();persist();render();log("بازی از ابتدا آغاز شد.")}};
+let renderer,scene,camera,drag=false,lastX=0,group;
+function drawScene(){if(!renderer)return;while(group.children.length)group.remove(group.children[0]);const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.9});let ground=new THREE.Mesh(new THREE.CircleGeometry(8,64),mat("#52664c"));ground.rotation.x=-Math.PI/2;group.add(ground);
+for(let i=0;i<Math.min(state.cities.length,12);i++){let a=i*2.4,r=2.2+(i%3)*1.1,x=Math.cos(a)*r,z=Math.sin(a)*r;let h=1+((i*7)%4)*.22;let house=new THREE.Mesh(new THREE.BoxGeometry(.8,h,.8),mat(i===0?"#c6a66a":"#9d8870"));house.position.set(x,h/2,z);group.add(house);let roof=new THREE.Mesh(new THREE.ConeGeometry(.65,.55,4),mat("#563d32"));roof.position.set(x,h+.25,z);roof.rotation.y=Math.PI/4;group.add(roof)}
+let castle=new THREE.Mesh(new THREE.BoxGeometry(2.2,2.1,2.2),mat("#b5a68b"));castle.position.set(0,1.05,0);group.add(castle);for(let x of [-.9,.9])for(let z of [-.9,.9]){let t=new THREE.Mesh(new THREE.BoxGeometry(.55,2.8,.55),mat("#d1bd91"));t.position.set(x,1.4,z);group.add(t)}
+for(let i=0;i<Math.min(12,Math.ceil(state.army/250));i++){let s=new THREE.Mesh(new THREE.ConeGeometry(.16,.55,5),mat("#9b3434"));let a=i*2.4;s.position.set(Math.cos(a)*3,.28,Math.sin(a)*3);group.add(s)}}
+function init3d(){let host=document.getElementById("scene");if(!window.THREE){host.innerHTML="<div class='scene-note'>برای نمایش سه‌بعدی اتصال اینترنت لازم است.</div>";return}scene=new THREE.Scene();scene.background=new THREE.Color("#263b43");camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,100);camera.position.set(10,11,13);camera.lookAt(0,0,0);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);host.prepend(renderer.domElement);scene.add(new THREE.HemisphereLight(0xffffff,0x39452d,2));let light=new THREE.DirectionalLight(0xffffff,2);light.position.set(5,10,7);scene.add(light);group=new THREE.Group();scene.add(group);drawScene();let yaw=0;function animate(){requestAnimationFrame(animate);group.rotation.y=yaw;renderer.render(scene,camera)}animate();renderer.domElement.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX});window.addEventListener("pointerup",()=>drag=false);window.addEventListener("pointermove",e=>{if(drag){yaw+=(e.clientX-lastX)*.009;lastX=e.clientX}});window.addEventListener("resize",()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)})}
+init3d();render();
+</script></body></html>
