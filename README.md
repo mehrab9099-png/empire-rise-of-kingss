@@ -1,15 +1,15 @@
-# Empire: Rise of Kings — Royal Console prototype
+# Empire: Rise of Kings — نسخه آزمایشی با منوی شروع و پنل‌های فرمان
 
-A small browser prototype demonstrating a Persian-language free-form royal cheat console connected to a simple game state and a Three.js scene.
+این نسخه یک نمونه اولیه قابل اجرا در مرورگر است و شامل موارد زیر می‌شود:
+- منوی شروع بازی با انتخاب دوره تاریخی، تمدن، دشواری و نام پادشاه
+- ادامه بازی از ذخیره محلی مرورگر
+- پنل‌های نمای کلی، حکومت و فرمانداران، ارتش، اقتصاد، دیپلماسی و کنسول فرمان‌ها
+- دکمه‌های عملیاتی نمونه که آمار نمایشی بازی را تغییر می‌دهند
+- کنسول فارسی با مجموعه محدود فرمان‌های شناخته‌شده
+- نورپردازی سه‌بعدی ملایم‌تر نسبت به نسخه قبلی
 
-## Run
-Open `index.html` in a modern browser. For best compatibility, serve this folder with a local web server:
-- Python: `python -m http.server 8000`
-- Then open `http://localhost:8000`
+## اجرا و انتشار
+فایل `index.html` را در مرورگر باز کنید. برای نمایش سه‌بعدی، اینترنت لازم است چون Three.js از CDN بارگذاری می‌شود. برای انتشار در GitHub Pages، فایل‌ها را در ریشه مخزن جایگزین کنید.
 
-The 3D scene loads Three.js from a CDN, so internet access is required for the 3D rendering. The command console and UI logic are local.
-
-## Supported command families
-Treasury/gold, army/troops, population, city creation, governor loyalty, technology unlocks, country creation, forts/buildings, rebellion and peace. It accepts Persian numerals and common Persian phrasing.
-
-This is an early prototype, not the complete game. The free-form console currently uses a small local command parser; it does not yet understand arbitrary natural-language instructions or generate unrestricted new game code/assets. State is saved in browser localStorage.
+## محدودیت‌ها
+این هنوز بازی کامل نیست: هوش مصنوعی مستقل کشورها و فرمانداران، نبرد تاکتیکی، اقتصاد پویا، نقشه جهان و شهرسازی خودکار کامل نشده‌اند. کنسول نیز همه زبان طبیعی را نمی‌فهمد و فقط فرمان‌های مشخصی را اجرا می‌کند. ذخیره‌سازی در localStorage همان مرورگر و همان دستگاه است.
